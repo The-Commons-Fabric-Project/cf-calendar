@@ -8,7 +8,6 @@ import { authRouter } from './endpoints/auth.js';
 import { calendarRouter } from './endpoints/calendar.js';
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import cors from 'cors'
 import cookieParser from 'cookie-parser'
 
 // ES modules have no __dirname; resolves to dist/ at runtime.
@@ -26,13 +25,6 @@ export function createApp() {
   // Express does not parse cookies on its own - needed for auth.
   app.use(cookieParser());
   app.use(requestLoggingMiddleware);
-
-  if (isDevelopment) {
-    const corsOrigin = process.env.CORS_ORIGIN === 'network'
-      ? true // allows any local device from any port
-      : (process.env.CORS_ORIGIN || 'http://localhost:5173');
-    app.use(cors({ origin: corsOrigin, credentials: true }));
-  }
 
   // Everything below is validated against src/docs/api/openapi.yaml, whose server
   // URL ends in /v1.

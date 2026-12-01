@@ -13,7 +13,7 @@ TanStack Router frontend.
 backend/                        — Express API server, source of truth for the data model.
 ├── src/
 │   ├── main.ts                 — Process entry point.
-│   ├── app.ts                  — App factory: middleware, CORS, route mounting order.
+│   ├── app.ts                  — App factory: middleware, route mounting order.
 │   ├── db/client.ts            — Shared Prisma client instance.
 │   ├── endpoints/               — One router per resource, mounted under /v1.
 │   │   ├── auth.ts              — Signup/login/logout, session cookie issuance.
