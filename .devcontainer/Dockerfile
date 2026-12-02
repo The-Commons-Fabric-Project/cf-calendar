@@ -12,8 +12,7 @@ COPY frontend/package.json frontend/
 COPY backend/package.json backend/
 RUN npm ci
 
-COPY frontend/ frontend/
-COPY backend/ backend/
+COPY ./ ./
 RUN npm run db:generate -w backend \
  && npm run build -w backend \
  && npm run build -w frontend
@@ -28,4 +27,4 @@ ENV NODE_ENV=development
 EXPOSE 3000
 
 
-CMD ["sh", "-c", "npm run -w backend db:migrate && npm run -w backend db:seed && concurrently -n frontend,backend -c blue,green \"npm run dev -w frontend\" \"tsx backend/src/main.ts\""]
+# CMD ["sh", "-c", "npm run -w backend db:migrate && npm run -w backend db:seed && concurrently -n frontend,backend -c blue,green \"npm run dev -w frontend\" \"tsx backend/src/main.ts\""]
