@@ -2,15 +2,14 @@
 # `docker compose --profile app up --build` also builds and runs the production app
 # (backend serving the built frontend) on http://localhost:3000.
 #
-# Variables come from ./.env (see .env.example); Postgres falls back to the same
-# dev credentials as backend/.env.example.
+# Variables come from ./.env (see .env.example)
 services:
   db:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-dev}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-appdb}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
@@ -22,8 +21,8 @@ services:
       timeout: 5s
       retries: 15
 
-  app:
-    profiles: [app]
+  prod:
+    profiles: [prod]
     build: .
     restart: unless-stopped
     depends_on:
@@ -32,8 +31,27 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      DATABASE_URL: postgresql://${POSTGRES_USER:-dev}:${POSTGRES_PASSWORD:-dev}@db:5432/${POSTGRES_DB:-appdb}
-      SESSION_SECRET: ${SESSION_SECRET:-}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-appdb}
+      # Removed the default value for POSTGRES_USER and POSTGRES_PASSWORD to ensure that a production environment never accidentally has default credentials.
+      SESSION_SECRET: ${SESSION_SECRET}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+
+  dev:
+    profiles: [dev]
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-appdb}
+      SESSION_SECRET: ${SESSION_SECRET}
+    network_mode: service:db  
     ports:
       - "${APP_PORT:-3000}:3000"
 

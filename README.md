@@ -76,7 +76,7 @@ To install subrepos separately, follow the setup instructions in their own READM
 To build and run everything:
 
   ```bash
- docker compose --profile app up --build
+ docker compose --profile prod up --build
   ```
 
 To run just the database backend:
@@ -97,3 +97,4 @@ To stop the database:
 - update (and verify) installation instructions for Docker after postgres migration
 - guidelines for monorepo structure, any future subfolders?
 - AI policy -- link to doc
+- Update this document to reflect addition of devcontainers. In future these steps should be reduced to simply cloning the repo, creating your .env file in the *base* directory (not in backend) and running "docker compose --profile dev up --build"

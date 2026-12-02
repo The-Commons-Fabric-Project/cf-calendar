@@ -1,5 +1,7 @@
-# Production image: the backend serving the built frontend. Used by the `app`
-# service in docker-compose.yml.
+# Production image: the backend serving the built frontend. Used by the `app` # service in docker-compose.yml.
+# This image uses a "multi-stage build", which first builds the backend and frontend in a separate image, then copies the built artifacts into this image. This keeps the final image small and free of build dependencies.
+# However, that means it cannot be used for development, because the original code is stripped out.
+
 
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
