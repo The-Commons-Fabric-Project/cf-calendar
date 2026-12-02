@@ -1,17 +1,22 @@
 services:
   dev:
-    build:
-      context: .
-      dockerfile: .devcontainer/Dockerfile
+    image: mcr.microsoft.com/vscode/devcontainers/typescript-node
+    #build:
+      #context: .
+      #dockerfile: .devcontainer/Dockerfile
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
     environment:
       NODE_ENV: development
       PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-appdb}
       SESSION_SECRET: ${SESSION_SECRET}
-    ports:
-      - "${APP_PORT:-3000}:3000"
+    network_mode: service:db
+    user: vscode
     command: sleep infinity
