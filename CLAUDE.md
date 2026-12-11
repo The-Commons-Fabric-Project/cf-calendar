@@ -74,7 +74,8 @@ packages/                       — Internal-only shared workspace packages (nev
 ├── eslint-config/                — @prototype/eslint-config: shared flat ESLint config.
 └── typescript-config/             — @prototype/typescript-config: shared tsconfig presets (base/node/vite).
 
-.devcontainer/                  — Dev container config (devcontainer.json, docker-compose.yml).
+.devcontainer/                  — Dev container config (devcontainer.json, docker-compose.extend.yml, Dockerfile);
+                                   node_modules and download caches live in named volumes, see its README.md.
 deploy/                         — Production deploy over SSH; see deploy/README.md.
 ├── deploy.sh                    — Builds the image locally, uploads it, restarts the stack on the server.
 ├── deploy.conf.example          — Template for deploy.conf (gitignored): SSH target, server dir, platform.
@@ -141,6 +142,13 @@ not what); one-liners or obvious functionality do not need one.
 - **`packages/` workspaces must not reach outside their own directory.** Each workspace
   declares every dependency it imports and every binary its scripts invoke, rather than
   relying on npm hoisting from the root — see `packages/README.md` for why.
+- **Root `package.json` overrides are temporary security pins.** Each forces a patched
+  transitive dependency where `npm audit fix --force` would downgrade a direct one.
+  Remove each when its condition is met: `@prisma/config → effect`, when Prisma's own
+  pin reaches ≥3.22.1 or after moving to Prisma 8; `eslint-mdx → unified-engine`, when
+  eslint-mdx allows 12.x; `@storybook/react-vite → @joshwooding/vite-plugin-react-docgen-typescript`,
+  after upgrading to Storybook 11. After adding an override, run `npm update <pkg>`,
+  because overrides don't replace versions already in the lockfile.
 
 ### Commands
 
