@@ -38,7 +38,7 @@
 
 	// Runs after the containers are up, so DATABASE_URL is set and db is healthy.
 	// Seed is called directly (not `npm run db:seed`) to use the container env, not backend/.env.
-	"postCreateCommand": "npm install && npx playwright install --with-deps chromium && npm run db:generate -w backend && npm run db:deploy -w backend && npx tsx backend/prisma/seed/seed.ts",
+	"postCreateCommand": "npm install && npx playwright install chromium && npm run db:generate -w backend && npm run db:deploy -w backend && npx tsx backend/prisma/seed/seed.ts",
 
 	// Configure tool-specific properties.
 	"customizations": {

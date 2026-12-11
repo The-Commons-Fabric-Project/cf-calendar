@@ -10,4 +10,11 @@ RUN apt-get update \
       git openssl ca-certificates less procps \
  && rm -rf /var/lib/apt/lists/*
 
+# Chromium's system libraries for Storybook's browser tests, installed here so the image
+# layer caches them; postCreateCommand only downloads the browser itself. Keep the version
+# in step with frontend's `playwright` devDependency.
+ARG PLAYWRIGHT_VERSION=1.62.1
+RUN npx -y playwright@${PLAYWRIGHT_VERSION} install-deps chromium \
+ && rm -rf /root/.npm /var/lib/apt/lists/*
+
 WORKDIR /workspace

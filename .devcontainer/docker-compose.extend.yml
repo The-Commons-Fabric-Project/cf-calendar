@@ -11,9 +11,38 @@ services:
       - type: bind
         source: .
         target: /workspace
+      # Claude Code memory, plans and session history; survives container rebuilds.
+      - type: volume
+        source: claude-config
+        target: /root/.claude
+      # The container's own node_modules, hiding the host's copies so neither side
+      # overwrites the other's platform-specific native binaries.
+      - type: volume
+        source: node-modules-root
+        target: /workspace/node_modules
+      - type: volume
+        source: node-modules-frontend
+        target: /workspace/frontend/node_modules
+      - type: volume
+        source: node-modules-backend
+        target: /workspace/backend/node_modules
+      # Download caches, so a rebuild reinstalls from disk instead of the network.
+      - type: volume
+        source: npm-cache
+        target: /root/.npm
+      - type: volume
+        source: playwright-cache
+        target: /root/.cache/ms-playwright
     environment:
       NODE_ENV: development
       PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-appdb}
       SESSION_SECRET: ${SESSION_SECRET}
     command: sleep infinity
+volumes:
+  claude-config:
+  node-modules-root:
+  node-modules-frontend:
+  node-modules-backend:
+  npm-cache:
+  playwright-cache:
