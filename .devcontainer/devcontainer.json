@@ -22,7 +22,7 @@
 	// "features": {},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	"forwardPorts": [3000, 5173, "db:5432"],
+	"forwardPorts": ["backend:3000", "vite:5173", "db:5432"],
 
 	// Uncomment the next line if you want start specific services in your Docker Compose config.
 	// "runServices": [],
@@ -30,8 +30,9 @@
 	// Uncomment the next line if you want to keep your containers running after VS Code shuts down.
 	"shutdownAction": "stopCompose",
 
-	// Uncomment the next line to run commands after the container is created.
-	// "postCreateCommand": "npm install"
+	// Runs after the containers are up, so DATABASE_URL is set and db is healthy.
+	// Seed is called directly (not `npm run db:seed`) to use the container env, not backend/.env.
+	"postCreateCommand": "npm install && npm run db:generate -w backend && npm run db:deploy -w backend && npx tsx backend/prisma/seed/seed.ts",
 
 	// Configure tool-specific properties.
 	"customizations": {
@@ -54,5 +55,5 @@
 	},
 
 	// Uncomment to connect as an existing user other than the container default. More info: https://aka.ms/dev-containers-non-root.
-	"remoteUser": "node"
+	//"remoteUser": "node"
 }
