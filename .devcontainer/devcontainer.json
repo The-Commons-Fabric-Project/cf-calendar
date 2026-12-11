@@ -21,8 +21,14 @@
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
 
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	"forwardPorts": ["backend:3000", "vite:5173", "db:5432"],
+	// Ports on the dev container itself, each forwarded once. Postgres is not listed:
+	// the db service already publishes it to the host (docker-compose.yml).
+	"forwardPorts": [3000, 5173, 6006],
+	"portsAttributes": {
+		"3000": { "label": "backend" },
+		"5173": { "label": "vite" },
+		"6006": { "label": "storybook" }
+	},
 
 	// Uncomment the next line if you want start specific services in your Docker Compose config.
 	// "runServices": [],
