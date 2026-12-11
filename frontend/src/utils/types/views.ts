@@ -12,7 +12,7 @@ export const CALENDAR_MAX_PER_DAY = 3;
  * any new modals added, just add them here
  */
 
-const ModalOption = {
+export const ModalOption = {
   0: "login", // LoginModal,
   1: "create_account", // CreateAccountModal,
   2: "event_detail", // EventDetailModal,
