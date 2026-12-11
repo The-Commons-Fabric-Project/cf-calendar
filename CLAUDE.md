@@ -80,7 +80,7 @@ deploy/                         — Production deploy over SSH; see deploy/READM
 ├── deploy.conf.example          — Template for deploy.conf (gitignored): SSH target, server dir, platform.
 ├── docker-compose.prod.yml      — Server stack, copied there as docker-compose.yml on each deploy.
 └── server.env.example           — Template for the server's .env (Postgres password, session secret).
-docker-compose.yml              — Postgres for local dev; the `app` profile adds the production container.
+docker-compose.yml              — Postgres for local dev; the `prod` profile adds the production container.
 Dockerfile                      — Production image: backend serving the built frontend; migrates on start.
 .dockerignore                   — Keeps node_modules, dist, .env files and generated output out of the build.
 .env.example                    — Template for the root .env that docker-compose.yml reads.
@@ -145,7 +145,7 @@ not what); one-liners or obvious functionality do not need one.
 ### Commands
 
 - `docker compose up -d` (root) — starts Postgres for local development.
-  `docker compose --profile app up --build` also runs the production app on :3000
+  `docker compose --profile prod up --build` also runs the production app on :3000
   (needs `SESSION_SECRET` in the root `.env`).
 - `npm run dev` (root) — runs frontend and backend dev servers concurrently.
 - `npm run db:migrate` (backend) — apply/create Prisma migrations against the local

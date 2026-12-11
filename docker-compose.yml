@@ -1,5 +1,5 @@
 # `docker compose up -d` starts Postgres alone, for `npm run dev` on the host.
-# `docker compose --profile app up --build` also builds and runs the production app
+# `docker compose --profile prod up --build` also builds and runs the production app
 # (backend serving the built frontend) on http://localhost:3000.
 #
 # Variables come from ./.env (see .env.example)
